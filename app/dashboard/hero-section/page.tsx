@@ -155,7 +155,7 @@ export default function HeroSectionPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-300">Background Image URL</label>
                 <Input
-                  type="url"
+                  type="text"
                   name="backgroundImage"
                   value={data.backgroundImage}
                   onChange={handleChange}

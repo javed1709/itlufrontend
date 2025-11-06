@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import { useRouter } from "next/navigation"
 import DashboardHeader from "@/components/dashboard/header"
 import Link from "next/link"
-import { LayoutGrid, UtensilsCrossed, ImageIcon, HelpCircle, Calendar, Utensils, Settings } from "lucide-react"
+import { LayoutGrid, UtensilsCrossed, ImageIcon, HelpCircle, Calendar, Utensils, Settings, Map, Users, Quote, List, Navigation } from "lucide-react"
 
 export default function DashboardPage() {
   const router = useRouter()
@@ -93,6 +93,48 @@ export default function DashboardPage() {
       icon: Settings,
       href: "/dashboard/contact-section",
       color: "bg-teal-600 hover:bg-teal-700",
+    },
+    {
+      title: "Footer Contact",
+      description: "Manage footer phone & email",
+      icon: Settings,
+      href: "/dashboard/footer-contact",
+      color: "bg-slate-600 hover:bg-slate-700",
+    },
+    {
+      title: "Navbar",
+      description: "Manage navigation items",
+      icon: Navigation,
+      href: "/dashboard/navbar",
+      color: "bg-emerald-700 hover:bg-emerald-800",
+    },
+    {
+      title: "Team",
+      description: "Manage team members",
+      icon: Users,
+      href: "/dashboard/team",
+      color: "bg-fuchsia-600 hover:bg-fuchsia-700",
+    },
+    {
+      title: "Testimonials",
+      description: "Manage customer testimonials",
+      icon: Quote,
+      href: "/dashboard/testimonials",
+      color: "bg-amber-600 hover:bg-amber-700",
+    },
+    {
+      title: "Food Categories",
+      description: "Manage marquee categories",
+      icon: List,
+      href: "/dashboard/food-categories",
+      color: "bg-lime-600 hover:bg-lime-700",
+    },
+    {
+      title: "Location Section",
+      description: "Hours, address, map",
+      icon: Map,
+      href: "/dashboard/location-section",
+      color: "bg-sky-600 hover:bg-sky-700",
     },
   ]
 

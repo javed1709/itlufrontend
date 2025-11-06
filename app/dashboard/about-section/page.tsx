@@ -129,7 +129,7 @@ export default function AboutSectionPage() {
               <div className="space-y-2">
                 <label className="text-sm font-medium text-slate-300">Left Image URL</label>
                 <Input
-                  type="url"
+                  type="text"
                   name="leftImage"
                   value={data.leftImage}
                   onChange={handleChange}

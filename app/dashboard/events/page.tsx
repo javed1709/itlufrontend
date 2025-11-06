@@ -21,6 +21,15 @@ interface EventItem {
   order: number
 }
 
+type DayRange = { startTime: string; endTime: string }
+interface EventForm {
+  image: string
+  title: string
+  mondayToThursday: DayRange
+  fridayToSaturday: DayRange
+  order: number
+}
+
 export default function EventsPage() {
   const router = useRouter()
   const [items, setItems] = useState<EventItem[]>([])
@@ -29,7 +38,7 @@ export default function EventsPage() {
   const [error, setError] = useState("")
   const [success, setSuccess] = useState("")
   const [editingId, setEditingId] = useState<string | null>(null)
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<EventForm>({
     image: "",
     title: "",
     mondayToThursday: { startTime: "", endTime: "" },
@@ -62,15 +71,19 @@ export default function EventsPage() {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target
     if (name.includes(".")) {
-      const [section, field] = name.split(".")
+      const [sectionRaw, field] = name.split(".") as [
+        "mondayToThursday" | "fridayToSaturday",
+        keyof DayRange
+      ]
       setFormData((prev) => ({
         ...prev,
-        [section]: { ...prev[section as keyof typeof formData], [field]: value },
+        [sectionRaw]: { ...prev[sectionRaw], [field]: value } as DayRange,
       }))
     } else {
+      const key = name as "image" | "title" | "order"
       setFormData((prev) => ({
         ...prev,
-        [name]: name === "order" ? Number.parseInt(value) : value,
+        [key]: key === "order" ? Number.parseInt(value) : (value as string),
       }))
     }
   }
@@ -179,7 +192,7 @@ export default function EventsPage() {
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-300">Image URL</label>
                   <Input
-                    type="url"
+                    type="text"
                     name="image"
                     value={formData.image}
                     onChange={handleChange}
@@ -304,8 +317,7 @@ export default function EventsPage() {
                         fill
                         className="object-cover rounded"
                         onError={(e) => {
-                          const img = e.target as HTMLImageElement
-                          img.src = "/placeholder.svg?height=100&width=100"
+                          e.currentTarget.src = "/placeholder.svg?height=100&width=100"
                         }}
                       />
                     </div>

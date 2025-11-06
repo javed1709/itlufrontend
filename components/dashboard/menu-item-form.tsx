@@ -15,10 +15,19 @@ interface MenuItem {
   description: string
   price: number
   imageUrl: string
+  fallbackImagePath?: string
   categories: string[]
 }
-
-const AVAILABLE_CATEGORIES = ["breakfast", "lunch", "dinner", "snacks"]
+// Extend categories to include cuisine tags used by frontend filters
+const AVAILABLE_CATEGORIES = [
+  "breakfast",
+  "lunch",
+  "dinner",
+  "snacks",
+  "south-indian",
+  "north-indian",
+  "sweets",
+]
 
 export default function MenuItemForm({ itemId }: { itemId?: string }) {
   const router = useRouter()
@@ -27,6 +36,7 @@ export default function MenuItemForm({ itemId }: { itemId?: string }) {
     description: "",
     price: 0,
     imageUrl: "",
+    fallbackImagePath: "",
     categories: [],
   })
   const [loading, setLoading] = useState(false)
@@ -88,7 +98,14 @@ export default function MenuItemForm({ itemId }: { itemId?: string }) {
       const response = await fetch(url, {
         method,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          title: formData.title,
+          description: formData.description,
+          price: formData.price,
+          imageUrl: formData.imageUrl,
+          fallbackImagePath: formData.fallbackImagePath || undefined,
+          categories: formData.categories,
+        }),
       })
 
       if (!response.ok) throw new Error("Failed to save item")
@@ -161,7 +178,7 @@ export default function MenuItemForm({ itemId }: { itemId?: string }) {
             <div className="space-y-2">
               <label className="text-sm font-medium text-slate-300">Image URL</label>
               <Input
-                type="url"
+                type="text"
                 name="imageUrl"
                 value={formData.imageUrl}
                 onChange={handleInputChange}
@@ -170,6 +187,19 @@ export default function MenuItemForm({ itemId }: { itemId?: string }) {
                 required
               />
             </div>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-slate-300">Fallback Image Path (optional)</label>
+            <Input
+              type="text"
+              name="fallbackImagePath"
+              value={formData.fallbackImagePath || ''}
+              onChange={handleInputChange}
+              placeholder="/assets/img/menu/menu-1-item-1-1.jpg"
+              className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-500"
+            />
+            <p className="text-xs text-slate-400">Served by the frontend app public folder. Used when remote images should render as local assets.</p>
           </div>
 
           <div className="space-y-2">
@@ -187,6 +217,7 @@ export default function MenuItemForm({ itemId }: { itemId?: string }) {
                 </label>
               ))}
             </div>
+            <p className="text-xs text-slate-400">Tip: Include cuisine tags like "south-indian", "north-indian", or "sweets" so filters work on the site.</p>
           </div>
 
           <div className="flex gap-4">

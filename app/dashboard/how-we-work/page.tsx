@@ -154,7 +154,7 @@ export default function HowWeWorkPage() {
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-300">Image URL</label>
                   <Input
-                    type="url"
+                    type="text"
                     name="image"
                     value={formData.image}
                     onChange={handleChange}
